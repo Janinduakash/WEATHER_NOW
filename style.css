@@ -9,31 +9,45 @@
     border: 2px solid black;
 }
 
-#weatherInfo {
+#weatherResults {
     display: none;
-    padding: 20px;
-    width: 200px;
+    grid-template-columns: repeat(2, minmax(0, 240px));
+    gap: 20px;
+    align-items: stretch;
+    margin-top: 20px;
+    max-width: 100%;
+}
 
+#weatherInfo,
+#allConditions {
+    box-sizing: border-box;
+    min-height: 250px;
+    width: 240px;
+    max-width: 100%;
+    padding: 20px;
+    border-radius: 10px;
 }
 
 #allConditions {
-    display: none;
     border: 2px solid rgb(0, 13, 255);
-    border-radius: 10px;
-    margin: 20 20 20 20px;
-    padding: 20px;
-    width: 200px;
-    position: relative;
-    bottom: 270px;
-    left: 250px;
     background-color: rgb(0, 89, 255);
     color: #ffffff;
     box-shadow: 5px;
-
 }
 
 body {
     background-image: url(assets/sky_image.webp);
     background-size: cover;
-    /* background-position: center; */
+
+}
+
+@media (max-width: 540px) {
+    #weatherResults {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #weatherInfo,
+    #allConditions {
+        width: 100%;
+    }
 }

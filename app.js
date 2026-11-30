@@ -4,6 +4,8 @@ const baseUrl = "https://api.weatherapi.com/v1";
 function btnSearchCityOnAction() {
     const city = document.getElementById("txtCity").value.trim();
     const weatherInfo = document.getElementById("weatherInfo");
+    const allConditions = document.getElementById("allConditions");
+    const weatherResults = document.getElementById("weatherResults");
     weatherInfo.style.display = "none";
 
     if (!city) {
@@ -32,5 +34,12 @@ function btnSearchCityOnAction() {
                 <p>Pressure ${data.current.pressure_mb} hPa</p>
             `;
             allConditions.style.display = "block";
+            allConditions.style.display = "block";
+            weatherResults.style.display = "grid";
+        })
+        .catch(error => {
+            console.error("Unable to load weather data:", error);
+            alert("Unable to load weather data. Please check the city name and try again.");
         });
+
 }

@@ -1,6 +1,9 @@
 const apiKey = "6c240a00690346fa8d4153923262111";
 const baseUrl = "https://api.weatherapi.com/v1";
 
+let map;
+let marker;
+
 function btnSearchCityOnAction() {
     const city = document.getElementById("txtCity").value.trim();
     const weatherInfo = document.getElementById("weatherInfo");
@@ -16,6 +19,8 @@ function btnSearchCityOnAction() {
     fetch(`${baseUrl}/current.json?key=${apiKey}&q=${encodeURIComponent(city)}`)
         .then(res => res.json())
         .then(data => {
+
+
             weatherInfo.innerHTML = `
                 <h2>${data.location.name}, ${data.location.country}</h2>
                 <h3>${data.current.condition.text}</h3>
@@ -36,6 +41,11 @@ function btnSearchCityOnAction() {
             allConditions.style.display = "block";
             allConditions.style.display = "block";
             weatherResults.style.display = "grid";
+
+
+
+
+
         })
         .catch(error => {
             console.error("Unable to load weather data:", error);

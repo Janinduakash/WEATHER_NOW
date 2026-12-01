@@ -41,6 +41,14 @@ body {
 
 }
 
+#map {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 350px;
+}
+
+
+
 @media (max-width: 540px) {
     #weatherResults {
         grid-template-columns: minmax(0, 1fr);
